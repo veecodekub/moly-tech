@@ -9,43 +9,52 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import {
+  Globe,
+  Smartphone,
+  Settings,
+  Cloud,
+  Palette,
+  Bot,
+  type LucideIcon,
+} from "lucide-react";
 
-const services = [
+const services: { title: string; description: string; icon: LucideIcon }[] = [
   {
     title: "Web Development",
     description:
       "Modern, responsive websites and web applications built with the latest technologies like Next.js, React, and TypeScript.",
-    icon: "🌐",
+    icon: Globe,
   },
   {
     title: "Mobile Apps",
     description:
       "Cross-platform mobile applications for iOS and Android using React Native and Flutter.",
-    icon: "📱",
+    icon: Smartphone,
   },
   {
     title: "Custom Software",
     description:
       "Tailored software solutions designed to streamline your business processes and drive growth.",
-    icon: "⚙️",
+    icon: Settings,
   },
   {
     title: "Cloud & DevOps",
     description:
       "Scalable cloud infrastructure, CI/CD pipelines, and DevOps consulting for reliable deployments.",
-    icon: "☁️",
+    icon: Cloud,
   },
   {
     title: "UI/UX Design",
     description:
       "User-centered design that creates intuitive, beautiful interfaces your customers will love.",
-    icon: "🎨",
+    icon: Palette,
   },
   {
     title: "AI & Automation",
     description:
       "Leverage artificial intelligence and automation to optimize workflows and unlock new capabilities.",
-    icon: "🤖",
+    icon: Bot,
   },
 ];
 
@@ -197,9 +206,7 @@ export default function Home() {
                   className="transition-shadow hover:shadow-lg"
                 >
                   <CardHeader>
-                    <div className="mb-2 text-3xl" role="img" aria-label={service.title}>
-                      {service.icon}
-                    </div>
+                    <service.icon className="mb-2 size-8 text-primary" aria-hidden="true" />
                     <CardTitle>{service.title}</CardTitle>
                     <CardDescription>{service.description}</CardDescription>
                   </CardHeader>
